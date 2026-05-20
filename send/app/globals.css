@@ -1,0 +1,61 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap');
+
+:root {
+  --blue:#1A56C4; --blue2:#2268D8; --sky:#4A90D9; --skylt:#7BB3E8; --navy:#0F1F3D;
+  --fs:'Syne',sans-serif; --fb:'Instrument Sans',sans-serif;
+}
+
+[data-theme="dark"]{
+  --bg:#060E1E; --bg2:#0A1628; --bg3:#0F1F3D;
+  --card:rgba(255,255,255,.04); --card-h:rgba(255,255,255,.08);
+  --border:rgba(255,255,255,.07); --border-b:rgba(74,144,217,.25);
+  --text-h:#FFFFFF; --text-b:rgba(255,255,255,.55); --text-m:rgba(255,255,255,.32);
+  --map-ocean:#040B16; --marq-bg:rgba(6,14,30,.95); --marq-c:rgba(255,255,255,.28);
+  --hero-fade:linear-gradient(180deg,rgba(6,14,30,0) 0%,rgba(6,14,30,.25) 55%,rgba(6,14,30,.95) 100%);
+  --hero-vig:linear-gradient(90deg,rgba(0,0,0,.5) 0%,rgba(0,0,0,.15) 40%,transparent 65%);
+  --nav-bg:rgba(4,11,22,.92); --nav-br:rgba(74,144,217,.15);
+  --card-bg:rgba(6,14,30,.72); --ts:0 2px 20px rgba(0,0,0,.6);
+}
+
+[data-theme="light"]{
+  --bg:#F4F8FF; --bg2:#EBF2FF; --bg3:#FFFFFF;
+  --card:#FFFFFF; --card-h:#F0F6FF;
+  --border:rgba(26,86,196,.09); --border-b:rgba(26,86,196,.22);
+  --text-h:#0F1F3D; --text-b:#4A5A72; --text-m:#8B9BB4;
+  --map-ocean:#1A2E54; --marq-bg:rgba(240,246,255,.97); --marq-c:rgba(15,31,61,.38);
+  --hero-fade:linear-gradient(180deg,rgba(240,248,255,0) 0%,rgba(240,248,255,.2) 55%,rgba(240,248,255,.94) 100%);
+  --hero-vig:linear-gradient(90deg,rgba(235,242,255,.65) 0%,rgba(235,242,255,.2) 40%,transparent 65%);
+  --nav-bg:rgba(255,255,255,.94); --nav-br:rgba(26,86,196,.12);
+  --card-bg:rgba(255,255,255,.82); --ts:0 2px 12px rgba(255,255,255,.5);
+}
+
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{background:var(--bg);color:var(--text-h);font-family:var(--fb);font-weight:400;-webkit-font-smoothing:antialiased;transition:background .4s,color .4s}
+
+/* Intro */
+@keyframes introFadeIn{to{opacity:1}}
+@keyframes introRouteGrow{to{width:100%}}
+@keyframes introTrail{0%{width:0}60%{width:100px}100%{width:80px}}
+@keyframes introPlane{
+  0%{left:-100px;bottom:29%;opacity:1;transform:rotate(-6deg) scale(.85)}
+  25%{left:20%;bottom:46%;opacity:1;transform:rotate(-8deg) scale(1.05)}
+  50%{left:46%;bottom:60%;opacity:1;transform:rotate(0deg) scale(1.12)}
+  75%{left:72%;bottom:45%;opacity:1;transform:rotate(7deg) scale(1.05)}
+  100%{left:112%;bottom:29%;opacity:0;transform:rotate(4deg) scale(.85)}
+}
+@keyframes sedme-blink{0%,100%{opacity:1}50%{opacity:.25}}
+@keyframes sedme-marq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* Responsive helpers */
+@media(max-width:768px){
+  .hide-mobile{display:none!important}
+}
+@media(min-width:769px){
+  .hide-desktop{display:none!important}
+}
